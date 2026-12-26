@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap');
+:root { --biru:#12355b; --kuning:#ffc43d; --latar:#f3f7fb; --teks:#1b2733; --garis:#c9d8e8; --oranye:#f7941d; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { min-height:100vh; display:flex; flex-direction:column; background:var(--latar); color:var(--teks); font:17px/1.6 'Source Sans 3',sans-serif; }
+h1,h2,.brand { font-family:'Bricolage Grotesque',sans-serif; line-height:1.2; }
+h1 { font-size:2.2rem; color:var(--biru); margin-bottom:24px; }
+h2 { font-size:1.2rem; color:var(--biru); margin:14px 0 8px; }
+a:focus-visible { outline:3px solid var(--kuning); outline-offset:2px; }
+
+body::before { content:"Politeknik Negeri Bengkalis, Riau"; background:var(--biru); color:#fff; font-size:.85rem; padding:10px 6% 42px; }
+a:focus-visible { outline:3px solid var(--kuning); outline-offset:2px; }
+aside { position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; width:90%; max-width:1150px; margin:-30px auto 0; padding:12px 20px; background:#fff; border-radius:8px; box-shadow:0 8px 24px #12355b33; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--biru); text-decoration:none; font-size:1.3rem; }
+.brand img { width:46px; height:46px; }
+nav { display:flex; flex-wrap:wrap; gap:2px; }
+nav a { color:var(--teks); text-decoration:none; padding:8px 10px; font-size:.85rem; font-weight:600; text-transform:uppercase; }
+nav a:hover, nav a.aktif { color:#b56200; }
+
+main { flex:1; display:flex; flex-direction:column; width:90%; max-width:1150px; margin:0 auto; padding-top:40px; }
+footer { margin-top:auto; padding:40px 0 20px; font-size:.85rem; color:#566a80; text-align:center; }
+.btn { display:inline-block; padding:10px 24px; background:var(--oranye); color:#1b2733; font-weight:600; border-radius:30px; text-decoration:none; }
+
+/* Beranda: foto latar diambil dari file hero.jpg di folder ini */
+body:has(.hero) aside { margin-bottom:-90px; }
+main:has(.hero) { width:100%; max-width:none; padding-top:0; }
+.hero { text-align:center; color:#fff; padding:150px 20px 110px; text-shadow:0 2px 8px #0008; background:linear-gradient(#0a284a80,#0a284a80), url('hero.jpg') center/cover, linear-gradient(120deg,#0b2a50,#127a9c 60%,#4fc1b5); }
+.hero img { width:130px; }
+.hero h1 { color:#fff; font-size:clamp(2rem,6vw,3.4rem); margin:16px auto 12px; max-width:700px; text-transform:uppercase; }
+.hero p { max-width:620px; margin:0 auto 20px; }
+.hero .btn { text-shadow:none; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+article { background:#fff; border-top:4px solid var(--oranye); padding:8px 20px 20px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--garis); }
+th { background:var(--biru); color:#fff; }
+.foto { aspect-ratio:4/3; display:grid; place-items:center; background:#fff; border:2px dashed var(--garis); }
+
+@media (max-width:720px) {
+  body:has(.hero) aside { margin-bottom:0; }
+  .hero { padding-top:50px; }
+}
